@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo List — Final Project DS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="header-inner">
+      <h1>📋 Todo List</h1>
+      <p class="subtitle">Final Project Data Structures</p>
+    </div>
+  </header>
+
+  <!-- ===== MAIN LAYOUT ===== -->
+  <main>
+
+    <!-- ========== KOLOM KIRI: Tambah Tugas + Kategori Favorit ========== -->
+    <aside class="sidebar">
+
+      <!-- Form Tambah Tugas -->
+      <section class="card" id="section-add">
+        <h2>➕ Tambah Tugas Baru</h2>
+        <div class="form-group">
+          <label for="input-title">Judul Tugas</label>
+          <input type="text" id="input-title" placeholder="Contoh: Belajar algoritma..." />
+        </div>
+        <div class="form-group">
+          <label for="input-category">Kategori</label>
+          <div class="category-input-wrap">
+            <input type="text" id="input-category" list="fav-datalist" placeholder="Ketik atau pilih dari favorit..." autocomplete="off" />
+            <datalist id="fav-datalist"></datalist>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="handleAddTask()">Tambah Tugas</button>
+        <p id="msg-add" class="feedback"></p>
+      </section>
+
+      <!-- Cari Tugas -->
+      <section class="card" id="section-search">
+        <h2>🔍 Cari Tugas</h2>
+        <div class="form-group">
+          <label for="input-search">Kata Kunci</label>
+          <input type="text" id="input-search" placeholder="Cari berdasarkan nama..." oninput="handleSearch()" />
+        </div>
+        <div id="search-result"></div>
+      </section>
+
+      <!-- Kategori Favorit -->
+      <section class="card" id="section-fav">
+        <h2>⭐ Kategori Favorit</h2>
+        <div class="form-group">
+          <label for="input-fav">Tambah Kategori (maks. 10)</label>
+          <input type="text" id="input-fav" placeholder="Nama kategori favorit..." />
+        </div>
+        <button class="btn btn-secondary" onclick="handleAddFavorite()">Simpan Favorit</button>
+        <p id="msg-fav" class="feedback"></p>
+        <p class="fav-hint">Klik badge untuk filter tugas per kategori.</p>
+        <div id="fav-list" class="fav-list"></div>
+      </section>
+
+    </aside>
+
+    <!-- ========== KOLOM KANAN: Daftar Tugas + Toolbar ========== -->
+    <div class="content">
+
+      <!-- Toolbar -->
+      <section class="toolbar">
+        <div class="toolbar-actions">
+          <button class="btn btn-outline" onclick="handleSort()" title="Urutkan: belum selesai di atas">
+            🔃 Urutkan Status
+          </button>
+          <button class="btn btn-outline" onclick="handleUndo()" title="Batalkan hapus terakhir">
+            ↩️ Undo Hapus
+          </button>
+          <button class="btn btn-outline" onclick="showQueue()" title="Tampilkan rekomendasi urutan kerja">
+            📌 Rekomendasi Kerja
+          </button>
+        </div>
+        <span id="task-count" class="task-count"></span>
+      </section>
+
+      <p id="msg-toolbar" class="feedback center"></p>
+
+      <!-- Filter Kategori Aktif -->
+      <div id="filter-bar" class="filter-bar hidden">
+        <span class="filter-label">Filter:</span>
+        <span id="filter-active-name" class="filter-active-badge"></span>
+        <button class="btn-clear-filter" onclick="clearFilter()" title="Hapus filter">✕ Tampilkan Semua</button>
+      </div>
+
+      <!-- Rekomendasi Queue -->
+      <section id="section-queue" class="card queue-card hidden">
+        <h2>📌 Rekomendasi Urutan Kerja</h2>
+        <p class="queue-hint">Tugas yang belum selesai, urut dari yang paling lama ditambahkan (FIFO Queue).</p>
+        <ol id="queue-list"></ol>
+        <button class="btn btn-ghost btn-sm" onclick="hideQueue()">Tutup</button>
+      </section>
+
+      <!-- Daftar Tugas -->
+      <section class="card" id="section-tasks">
+        <h2>📝 Semua Tugas</h2>
+        <div id="task-list" class="task-list">
+          <p class="empty-state">Belum ada tugas. Tambah tugas baru di sebelah kiri.</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>Data tersimpan otomatis di <code>localStorage</code> browser Anda.</p>
+  </footer>
+
+  <!-- ===== MODAL KONFIRMASI HAPUS ===== -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal">
+      <h3>🗑️ Hapus Tugas?</h3>
+      <p id="modal-msg">Yakin ingin menghapus tugas ini?</p>
+      <div class="modal-actions">
+        <button class="btn btn-danger" onclick="confirmDelete()">Hapus</button>
+        <button class="btn btn-ghost" onclick="closeModal()">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
