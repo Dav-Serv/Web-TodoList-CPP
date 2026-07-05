@@ -1,13 +1,15 @@
 CXX      = g++
-CXXFLAGS = -std=c++17 -O2
-LIBS     = -lpthread -lssl -lcrypto
-TARGET   = server
+CXXFLAGS = -std=c++14 -O2
+TARGET   = server.exe
 SRCS     = server.cpp Tasks/Tasks.cpp
+LIBS     = -lws2_32
 
 all: $(TARGET)
 
 $(TARGET): $(SRCS)
-	$(CXX) $(CXXFLAGS) -o $(TARGET) $(SRCS) $(LIBS)
+	$(CXX) $(CXXFLAGS) $(SRCS) -o $(TARGET) $(LIBS)
 
 clean:
-	rm -f $(TARGET)
+	del /Q $(TARGET)
+
+.PHONY: all clean

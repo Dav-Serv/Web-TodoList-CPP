@@ -15,7 +15,7 @@
  *   POST   /api/favorites          — Tambah kategori favorit  { category }
  */
 
-#define CPPHTTPLIB_OPENSSL_SUPPORT 0
+// #define CPPHTTPLIB_OPENSSL_SUPPORT 0
 #include "httplib.h"
 #include "Tasks/Tasks.hpp"
 #include <sstream>

@@ -19,12 +19,12 @@ Frontend berjalan di browser, sedangkan seluruh data diproses oleh server C++ me
 ## 2. Struktur Folder
 
 ```text
-Web-TodoList/
+Web-TodoList-CPP/
 ├── Makefile
 ├── server.cpp
+├── server.exe         ← hasil build (otomatis dibuat saat make)
 ├── httplib.h
 ├── data_todo.txt
-├── server
 ├── Tasks/
 │   ├── Tasks.hpp
 │   └── Tasks.cpp
@@ -50,31 +50,40 @@ Keterangan:
 
 Pastikan perangkat sudah memiliki:
 
-- Compiler C++ `g++`.
-- `make`.
+- Compiler C++ `g++` (MinGW-w64 direkomendasikan untuk Windows).
+- `make` (tersedia via MinGW atau `mingw32-make`).
 - Browser modern, misalnya Chrome, Firefox, atau Edge.
-- Sistem operasi Linux atau lingkungan yang mendukung kompilasi C++.
+- Sistem operasi Windows.
 
 Program menggunakan standar C++17.
 
+> **Cara install MinGW-w64 di Windows:**
+> Download dan install dari [winlibs.com](https://winlibs.com/) atau via [MSYS2](https://www.msys2.org/).
+> Pastikan folder `bin` MinGW sudah ditambahkan ke `PATH`.
+
 ## 4. Cara Menjalankan Program
 
-Masuk ke folder proyek:
+Buka Command Prompt atau PowerShell, lalu masuk ke folder proyek:
 
-```bash
-cd Web-TodoList
+```cmd
+cd C:\path\ke\Web-TodoList-CPP
 ```
 
 Build server:
 
-```bash
+```cmd
 make
 ```
 
+> Jika menggunakan MinGW, gunakan `mingw32-make` jika perintah `make` tidak dikenali:
+> ```cmd
+> mingw32-make
+> ```
+
 Jalankan server:
 
-```bash
-./server
+```cmd
+server.exe
 ```
 
 Jika berhasil, terminal akan menampilkan informasi bahwa server berjalan di:
@@ -83,11 +92,13 @@ Jika berhasil, terminal akan menampilkan informasi bahwa server berjalan di:
 http://localhost:8080
 ```
 
-Setelah server aktif, buka file frontend:
+Setelah server aktif, buka file frontend langsung di browser:
 
 ```text
-Web-TodoList/web/index.html
+Web-TodoList-CPP\web\index.html
 ```
+
+Atau klik dua kali file `index.html` dari File Explorer.
 
 Frontend akan mengirim request ke backend melalui alamat:
 
@@ -103,15 +114,15 @@ Ctrl+C
 
 ## 5. Cara Membersihkan Hasil Build
 
-Untuk menghapus file hasil kompilasi `server`, jalankan:
+Untuk menghapus file hasil kompilasi `server.exe`, jalankan:
 
-```bash
+```cmd
 make clean
 ```
 
 Setelah itu program dapat dibuild ulang dengan:
 
-```bash
+```cmd
 make
 ```
 
@@ -525,21 +536,21 @@ Penyebab:
 
 Solusi:
 
-```bash
-cd Web-TodoList
-make
-./server
+```cmd
+cd C:\path\ke\Web-TodoList-CPP
+mingw32-make
+.\server.exe
 ```
 
 ### 12.2 Build Gagal karena `g++` Tidak Ditemukan
 
-Install compiler C++ terlebih dahulu.
+Install MinGW untuk Windows:
 
-Pada Ubuntu/Debian:
+1. Download dari [winlibs.com](https://winlibs.com/) atau install via [MSYS2](https://www.msys2.org/).
+2. Tambahkan path folder `bin` MinGW ke variabel lingkungan `PATH`.
+3. Verifikasi dengan menjalankan `g++ --version` di Command Prompt.
 
-```bash
-sudo apt install g++ make
-```
+Jika perintah `make` tidak ditemukan, gunakan `mingw32-make` sebagai gantinya.
 
 ### 12.3 Data Tidak Muncul Saat Server Dijalankan
 
@@ -562,6 +573,10 @@ Ini adalah perilaku normal. Riwayat undo disimpan di memori, bukan di file.
 ### 12.5 Kategori Favorit Hilang Setelah Server Dimatikan
 
 Ini juga perilaku normal. Kategori favorit disimpan dalam array statis di memori server dan belum disimpan ke file.
+
+### 12.6 Windows Firewall Memblokir Koneksi
+
+Saat menjalankan `server.exe` untuk pertama kali, Windows Firewall mungkin memunculkan dialog izin akses jaringan. Izinkan akses untuk koneksi `Private network`.
 
 ## 13. Catatan Pengembangan
 

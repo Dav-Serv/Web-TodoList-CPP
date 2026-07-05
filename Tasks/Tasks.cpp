@@ -5,7 +5,6 @@
 using namespace std;
 // 1. FUNGSI CRUD
 void addTask(Tasks* &firstTask, string title, string category) {
-    // system("clear"); // Bersihkan layar (gunakan "clear" untuk Linux/Mac, gunakan "cls" untuk Windows)
     Tasks* newTask = new Tasks();
 
     // Menentukan ID secara otomatis berdasarkan tugas terakhir
@@ -80,8 +79,7 @@ void addFavoriteCategory(FavoriteTask categories[], int &currentSize, int maxSiz
 
 // 3. FUNGSI SEARCHING BY NAME (LINEAR SEARCH)
 Tasks* searchTask(Tasks* firstTask, const string &keyword) {
-    // system("clear"); // Bersihkan layar (gunakan "clear" untuk Linux/Mac, gunakan "cls" untuk Windows)
-    // Todo: Implementasi fungsi pencarian tugas berdasarkan nama (linear search)
+    // Linear search berdasarkan judul tugas
     Tasks* current = firstTask;
     while (current != nullptr) {
         // jika nama tugas mengandung kata kunci
@@ -96,8 +94,7 @@ Tasks* searchTask(Tasks* firstTask, const string &keyword) {
 
 // 4. FUNGSI SORTING (BUBBLE SORT)
 void sortTasks(Tasks* &firstTask) {
-    // system("clear"); // Bersihkan layar (gunakan "clear" untuk Linux/Mac, gunakan "cls" untuk Windows)
-    // Todo: Implementasi fungsi pengurutan tugas
+    // Bubble sort: tugas belum selesai (isCompleted=false) naik ke atas
     if (firstTask == nullptr || firstTask->nextTask == nullptr) return;
 
     bool swapped;
@@ -132,8 +129,7 @@ void saveToUndoHistory(StackTask* &undoHistory, int id, string title) {
 }
 
 void restoreDeletedTask(StackTask* &undoHistory, Tasks* &firstTask) {
-    // system("clear"); // Bersihkan layar (gunakan "clear" untuk Linux/Mac, gunakan "cls" untuk Windows)
-    // Todo: Implementasi fungsi Stack undo
+    // Pop dari stack, insert kembali ke awal linked list (Insert First)
     if (undoHistory == nullptr) return;
 
     // Ambil data teratas stack, kembalikan sebagai node pertama di Linked List (Insert First)
@@ -152,7 +148,7 @@ void restoreDeletedTask(StackTask* &undoHistory, Tasks* &firstTask) {
 
 // 6. FUNGSI QUEUE (RECOMMENDATION)
 void joinQueue(QueueTask* &frontTask, QueueTask* &rearTask, int id, string title) {
-    // Todo: Implementasi fungsi untuk menambahkan tugas ke dalam queue rekomendasi
+    // Enqueue: tambahkan node baru ke belakang queue
     QueueTask* newTask = new QueueTask();
     newTask->id = id;
     newTask->title = title;
@@ -167,7 +163,7 @@ void joinQueue(QueueTask* &frontTask, QueueTask* &rearTask, int id, string title
 }
 
 void leaveQueue(QueueTask* &frontTask, QueueTask* &rearTask) {
-    // Todo: Implementasi fungsi untuk mengeluarkan tugas dari queue rekomendasi
+    // Dequeue: hapus node dari depan queue
     if (frontTask == nullptr) return;
     
     QueueTask* temp = frontTask;
@@ -179,7 +175,6 @@ void leaveQueue(QueueTask* &frontTask, QueueTask* &rearTask) {
 }
 
 QueueTask* showWorkRecomendation(Tasks* firstTask) {
-    // system("clear"); // Bersihkan layar (gunakan "clear" untuk Linux/Mac, gunakan "cls" untuk Windows)
     QueueTask* frontTask = nullptr;
     QueueTask* rearTask = nullptr;
 
